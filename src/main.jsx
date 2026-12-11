@@ -53,6 +53,10 @@ function App() {
     window.addEventListener('pointermove', move);
     return () => { reveal.disconnect(); window.removeEventListener('pointermove', move); };
   }, []);
+  useEffect(() => {
+    const cover = artistPanel?.songs?.[0]?.thumbnail;
+    if (cover) document.documentElement.style.setProperty('--artist-cover', `url("${cover}")`);
+  }, [artistPanel]);
   const nav = ['about', 'members', 'music', 'contact'];
   return <div className="app"><div className="cursor-glow" aria-hidden="true" />
     <nav className="nav"><a className="logo" href="#top">DIE<span>OUT</span><b>≠</b></a><div className={`navlinks ${menuOpen ? 'open' : ''}`}><div className="menu-meta">DIEOUT ≠ <span>MENU / 2026</span></div>{nav.map((x,i) => <a key={x} href={'#'+x} onClick={() => setMenuOpen(false)}><small>0{i+1}</small>{x}<ArrowUpRight size={24}/></a>)}<a className="nav-cta" href="#contact" onClick={() => setMenuOpen(false)}>book us <ArrowUpRight size={15}/></a><div className="menu-footer">BANGKOK, THAILAND <span>NO SLEEP / NO LIMITS</span></div></div><button className="menubtn" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button></nav>
