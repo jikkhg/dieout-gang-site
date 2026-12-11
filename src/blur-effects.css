@@ -1,0 +1,10 @@
+/* Atmospheric blur layer */
+@keyframes blurReveal{from{opacity:0;filter:blur(16px);transform:translateY(22px)}to{opacity:1;filter:blur(0);transform:none}}
+.cursor-glow{filter:blur(2px)}
+.hero-art:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:var(--lime);filter:blur(90px);opacity:.12;z-index:-1;animation:pulseGrid 4s ease-in-out infinite}
+.art-card{backdrop-filter:blur(3px)}
+.reveal{filter:blur(12px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1),filter .9s ease}
+.reveal.is-visible{filter:blur(0)}
+.member:hover .avatar{filter:saturate(1.3) blur(.2px)}
+.contact-sticker{filter:drop-shadow(0 0 16px rgba(16,16,15,.22))}
+@media(prefers-reduced-motion:reduce){.hero-art:after{animation:none}.cursor-glow{display:none}}

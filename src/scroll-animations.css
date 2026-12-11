@@ -1,0 +1,14 @@
+/* Native scroll-linked motion, with the existing IntersectionObserver as fallback */
+@supports (animation-timeline: scroll()){
+  .hero-copy{animation:heroScroll linear both;animation-timeline:scroll(root);animation-range:0 70vh}
+  .hero-art{animation:artScroll linear both;animation-timeline:scroll(root);animation-range:0 75vh}
+  .hero h1{animation:heroScale linear both;animation-timeline:scroll(root);animation-range:0 80vh}
+  .ticker{animation:tickerScroll linear both;animation-timeline:scroll(root);animation-range:0 90vh}
+  .about,.members,.music,.contact{animation:sectionReveal linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+}
+@keyframes heroScroll{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-90px);filter:blur(10px)}}
+@keyframes artScroll{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(120px) rotate(-7deg);filter:blur(7px);opacity:.2}}
+@keyframes heroScale{0%{transform:scale(1);transform-origin:left center}100%{transform:scale(.82);transform-origin:left center}}
+@keyframes tickerScroll{0%{letter-spacing:0}100%{letter-spacing:8px;filter:blur(1px)}}
+@keyframes sectionReveal{0%{opacity:.15;transform:translateY(80px) scale(.97);filter:blur(8px)}100%{opacity:1;transform:none;filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.hero-copy,.hero-art,.hero h1,.ticker,.about,.members,.music,.contact{animation:none!important}}

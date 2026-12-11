@@ -1,0 +1,6 @@
+/* Keep scroll-linked effects from leaving a section permanently blurred. */
+.section.reveal.is-visible{opacity:1!important;transform:none!important;filter:blur(0)!important}
+@supports (animation-timeline:view()){
+  .about,.members,.music,.contact{animation:none!important}
+}
+@media(prefers-reduced-motion:reduce){.section.reveal{opacity:1!important;transform:none!important;filter:none!important}}
