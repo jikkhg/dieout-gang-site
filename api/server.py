@@ -38,7 +38,12 @@ def spotify_artist(name):
     item = (data.get('artists', {}).get('items') or [None])[0]
     if not item:
         return {'found': False}
-    return {'found': True, 'id': item.get('id'), 'name': item.get('name'), 'image': (item.get('images') or [{}])[0].get('url'), 'followers': item.get('followers', {}).get('total'), 'genres': item.get('genres', []), 'popularity': item.get('popularity')}
+    artist = {'found': True, 'id': item.get('id'), 'name': item.get('name'), 'image': (item.get('images') or [{}])[0].get('url'), 'followers': item.get('followers', {}).get('total'), 'genres': item.get('genres', []), 'popularity': item.get('popularity')}
+    tracks_request = Request('https://api.spotify.com/v1/artists/' + quote(item.get('id', '')) + '/top-tracks?market=TH', headers={'Authorization': 'Bearer ' + token})
+    with urlopen(tracks_request, timeout=12) as response:
+        tracks = json.loads(response.read().decode()).get('tracks', [])
+    artist['tracks'] = [{'title': track.get('name'), 'artist': ', '.join(a.get('name', '') for a in track.get('artists', [])), 'thumbnail': (track.get('album', {}).get('images') or [{}])[0].get('url'), 'duration': track.get('duration_ms'), 'spotifyUrl': track.get('external_urls', {}).get('spotify')} for track in tracks]
+    return artist
 
 def start_lyrica():
     if os.getenv('LYRICA_URL'):

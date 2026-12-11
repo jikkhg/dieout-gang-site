@@ -63,6 +63,9 @@ function App() {
     fetch(`${API_BASE}/api/spotify?name=${encodeURIComponent(artistPanel.name)}`)
       .then(r => r.json()).then(data => {
         setSpotifyArtist(data.found ? data : null);
+        if (data.tracks?.length) {
+          setArtistPanel(current => ({...current, songs: data.tracks.map(track => ({...track, videoId: current.songs.find(song => song.title?.toLowerCase() === track.title?.toLowerCase())?.videoId}))}));
+        }
         if (data.image) document.documentElement.style.setProperty('--artist-cover', `url("${data.image}")`);
         document.documentElement.style.setProperty('--artist-meta', data.followers ? `Spotify · ${data.followers.toLocaleString()} followers` : 'Spotify profile');
       }).catch(() => setSpotifyArtist(null));
