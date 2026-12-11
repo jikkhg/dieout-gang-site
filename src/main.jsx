@@ -17,15 +17,18 @@ import './lyrics.css';
 
 const members = [
   { name: 'SARAN', role: 'Lead Artist', color: '#c7ff3d', initials: 'SA' },
-  { name: 'Z9', role: 'Artist', color: '#ff6045', initials: 'Z9' },
   { name: '1ST', role: 'Artist', color: '#8375ff', initials: '1S' },
-  { name: 'P6ICK', role: 'Artist', color: '#f8c657', initials: 'P6' },
   { name: 'THEBESTS', role: 'Artist', color: '#8ee8db', initials: 'TB' },
-  { name: 'BLVCKHEART', role: 'Artist', color: '#d18cff', initials: 'BH' },
-  { name: '2T FLOW', role: 'Artist', color: '#ff9a5c', initials: '2T' },
+  { name: 'BLACKHEART', role: 'Artist', color: '#d18cff', initials: 'BH' },
+  { name: 'P6ICK', role: 'Artist', color: '#f8c657', initials: 'P6' },
+  { name: '2TFLOW', role: 'Artist', color: '#ff9a5c', initials: '2T' },
   { name: '2K', role: 'Artist', color: '#a7b8ff', initials: '2K' },
-  { name: 'DARIW', role: 'Artist', color: '#e7e06c', initials: 'DA' },
-  { name: 'SLOWVXNZ', role: 'Resident Producer', color: '#ff718d', initials: 'SV' },
+  { name: 'SLOWVXNZ', role: 'Producer', color: '#ff718d', initials: 'SV' },
+  { name: 'DXRIW', role: 'Artist', color: '#e7e06c', initials: 'DX' },
+  { name: 'Z9', role: 'Artist', color: '#ff6045', initials: 'Z9' },
+  { name: 'BABYBIGBENG', role: 'Artist', color: '#65d6ff', initials: 'BB' },
+  { name: 'THAOWANZ', role: 'Artist', color: '#ff91c8', initials: 'TW' },
+  { name: 'JEANS', role: 'Artist', color: '#b8c4ff', initials: 'JE' },
 ];
 const tracks = [
   { title: 'DIEOUT RADIO', artist: 'DIEOUT', time: '03:27' },
