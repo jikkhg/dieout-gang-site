@@ -59,6 +59,10 @@ function App() {
     return () => { reveal.disconnect(); window.removeEventListener('pointermove', move); };
   }, []);
   useEffect(() => {
+    const tagline = document.querySelector('.hero-text');
+    if (tagline) tagline.innerHTML = 'WE NEVER STOP RUNNING<br/><span>D!EOUT / THAI HIP HOP COLLECTIVE</span>';
+  }, []);
+  useEffect(() => {
     const cover = artistPanel?.songs?.[0]?.thumbnail;
     if (cover) document.documentElement.style.setProperty('--artist-cover', `url("${cover}")`);
   }, [artistPanel]);
