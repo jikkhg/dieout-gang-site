@@ -33,6 +33,7 @@ const tracks = [
   { title: 'FROM THE BLOCK', artist: 'DIEOUT', time: '03:41' },
 ];
 const artistSearchUrl = name => `https://music.youtube.com/search?q=${encodeURIComponent(name)}`;
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -43,8 +44,8 @@ function App() {
   const [artistLoading, setArtistLoading] = useState(false);
   const [selectedSong, setSelectedSong] = useState(null);
   const [lyrics, setLyrics] = useState(null);
-  const openArtist = async name => { setSelectedSong(null); setArtistPanel({ name, songs: [] }); setArtistLoading(true); try { const res = await fetch(`/api/artist?name=${encodeURIComponent(name)}`); const data = await res.json(); setArtistPanel({ name, songs: data.songs || [], error: data.error }); } catch { setArtistPanel({ name, songs: [], error: 'Start the music API first.' }); } finally { setArtistLoading(false); } };
-  useEffect(() => { if (!selectedSong) { setLyrics(null); return; } setLyrics({ loading: true }); fetch(`/api/lyrics?artist=${encodeURIComponent(selectedSong.artist)}&song=${encodeURIComponent(selectedSong.title)}`).then(r => r.json()).then(data => setLyrics(data.data || data)).catch(() => setLyrics({ error: 'Start Lyrica on port 9999 first.' })); }, [selectedSong]);
+  const openArtist = async name => { setSelectedSong(null); setArtistPanel({ name, songs: [] }); setArtistLoading(true); try { const res = await fetch(`${API_BASE}/api/artist?name=${encodeURIComponent(name)}`); const data = await res.json(); setArtistPanel({ name, songs: data.songs || [], error: data.error }); } catch { setArtistPanel({ name, songs: [], error: 'Start the music API first.' }); } finally { setArtistLoading(false); } };
+  useEffect(() => { if (!selectedSong) { setLyrics(null); return; } setLyrics({ loading: true }); fetch(`${API_BASE}/api/lyrics?artist=${encodeURIComponent(selectedSong.artist)}&song=${encodeURIComponent(selectedSong.title)}`).then(r => r.json()).then(data => setLyrics(data.data || data)).catch(() => setLyrics({ error: 'Start Lyrica on port 9999 first.' })); }, [selectedSong]);
   useEffect(() => {
     const reveal = new IntersectionObserver(entries => entries.forEach(entry => entry.isIntersecting && entry.target.classList.add('is-visible')), { threshold: .16 });
     document.querySelectorAll('.section, .track, .member').forEach(el => { el.classList.add('reveal'); reveal.observe(el); });

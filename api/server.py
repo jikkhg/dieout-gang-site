@@ -10,6 +10,8 @@ from ytmusicapi import YTMusic
 yt = YTMusic()
 
 def start_lyrica():
+    if os.getenv('LYRICA_URL'):
+        return None
     try:
         with socket.create_connection(('127.0.0.1', 9999), timeout=0.3):
             print('Lyrica already running on port 9999')
@@ -42,7 +44,8 @@ class Handler(BaseHTTPRequestHandler):
                 q = parse_qs(parsed.query); artist = q.get('artist',[''])[0]; song = q.get('song',[''])[0]
                 if not artist or not song: self._send({'error': 'Missing artist or song'}, 400); return
                 try:
-                    url = 'http://127.0.0.1:9999/lyrics/?artist=' + quote(artist) + '&song=' + quote(song) + '&timestamps=true'
+                    lyrica_base = os.getenv('LYRICA_URL', 'http://127.0.0.1:9999').rstrip('/')
+                    url = lyrica_base + '/lyrics/?artist=' + quote(artist) + '&song=' + quote(song) + '&timestamps=true'
                     with urlopen(url, timeout=12) as response: self._send(json.loads(response.read().decode()))
                 except Exception as exc: self._send({'error': 'Start Lyrica on port 9999 first: ' + str(exc)}, 502)
                 return
@@ -59,9 +62,11 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == '__main__':
     lyrica_process = start_lyrica()
-    print('DIEOUT music API running at http://localhost:8000')
+    host = os.getenv('HOST', '0.0.0.0')
+    port = int(os.getenv('PORT', '8000'))
+    print(f'DIEOUT music API running at http://{host}:{port}')
     try:
-        HTTPServer(('localhost', 8000), Handler).serve_forever()
+        HTTPServer((host, port), Handler).serve_forever()
     finally:
         if lyrica_process and lyrica_process.poll() is None:
             lyrica_process.terminate()

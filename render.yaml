@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: dieout-music-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python api/server.py
+    envVars:
+      - key: LYRICA_URL
+        sync: false
