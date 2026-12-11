@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowUpRight, Play, Menu, X, Star } from 'lucide-react';
 import AdminApp from './admin.jsx';
@@ -40,6 +40,21 @@ const artistSearchUrl = name => `https://music.youtube.com/search?q=${encodeURIC
 const API_BASE = (import.meta.env.VITE_API_URL || 'https://dieout-music-api.onrender.com').replace(/\/$/, '');
 const soundcloudPlaylists = { SARAN: 'https://soundcloud.com/kaito-321155477/sets/saran' };
 
+function QueuePlayer({ song, queue, onSelect }) {
+  const audioRef = useRef(null);
+  const [progress, setProgress] = useState(0);
+  const [duration, setDuration] = useState(0);
+  useEffect(() => { setProgress(0); setDuration(0); if (audioRef.current) { audioRef.current.load(); audioRef.current.play().catch(() => {}); } }, [song]);
+  if (!song) return null;
+  const hasAudio = Boolean(song.audio_url || song.audioUrl);
+  return <div className="queue-player">
+    <div className="queue-now"><div className="queue-cover" style={{backgroundImage:`url(${song.thumbnail || '/references/dieout-poster.jpg'})`}}/><div><small>NOW PLAYING</small><strong>{song.title}</strong><span>{song.artist}</span></div></div>
+    {hasAudio ? <audio ref={audioRef} controls autoPlay src={song.audio_url || song.audioUrl} onTimeUpdate={e => setProgress(e.currentTarget.currentTime)} onLoadedMetadata={e => setDuration(e.currentTarget.duration || 0)} onEnded={() => { const i=queue.findIndex(x=>x===song); if(queue[i+1]) onSelect(queue[i+1]); }} /> : <div className="queue-source">เลือกเพลงจากคิวเพื่อเปิดผ่าน SoundCloud player ด้านล่าง</div>}
+    <div className="progress-track"><span style={{width: duration ? `${progress / duration * 100}%` : '0%'}}/></div>
+    <div className="queue-list"><div className="queue-title">UP NEXT <span>{queue.length} TRACKS</span></div>{queue.map((item, i) => <button className={item===song?'queue-item active':'queue-item'} key={item.videoId || item.title || i} onClick={() => onSelect(item)}><b>{String(i+1).padStart(2,'0')}</b><span>{item.title}</span><small>{item.artist}</small></button>)}</div>
+  </div>;
+}
+
 function App() {
   if (window.location.hash === '#admin') return <AdminApp />;
   const [menuOpen, setMenuOpen] = useState(false);
@@ -50,8 +65,9 @@ function App() {
   const [artistLoading, setArtistLoading] = useState(false);
   const [spotifyArtist, setSpotifyArtist] = useState(null);
   const [selectedSong, setSelectedSong] = useState(null);
+  const [queue, setQueue] = useState([]);
   const [lyrics, setLyrics] = useState(null);
-  const openArtist = async name => { setSelectedSong(null); setArtistPanel({ name, songs: [] }); setArtistLoading(true); try { const res = await fetch(`${API_BASE}/api/artist?name=${encodeURIComponent(name)}`); const data = await res.json(); setArtistPanel({ name, songs: data.songs || [], error: data.error }); } catch { setArtistPanel({ name, songs: [], error: 'Start the music API first.' }); } finally { setArtistLoading(false); } };
+  const openArtist = async name => { setSelectedSong(null); setQueue([]); setArtistPanel({ name, songs: [] }); setArtistLoading(true); try { const res = await fetch(`${API_BASE}/api/artist?name=${encodeURIComponent(name)}`); const data = await res.json(); setArtistPanel({ name, songs: data.songs || [], error: data.error }); setQueue(data.songs || []); } catch { setArtistPanel({ name, songs: [], error: 'Start the music API first.' }); } finally { setArtistLoading(false); } };
   useEffect(() => { if (!selectedSong) { setLyrics(null); return; } setLyrics({ loading: true }); fetch(`${API_BASE}/api/lyrics?artist=${encodeURIComponent(selectedSong.artist)}&song=${encodeURIComponent(selectedSong.title)}`).then(r => r.json()).then(data => setLyrics(data.data || data)).catch(() => setLyrics({ error: 'Start Lyrica on port 9999 first.' })); }, [selectedSong]);
   useEffect(() => {
     const reveal = new IntersectionObserver(entries => entries.forEach(entry => entry.isIntersecting && entry.target.classList.add('is-visible')), { threshold: .16 });
@@ -110,7 +126,7 @@ function App() {
       <section className="members section" id="members"><div className="section-top"><div className="section-label">02 / THE PEOPLE</div><a className="text-link" href="#contact">all members <ArrowUpRight size={16}/></a></div><h2>THE<br/><span>FAMILY</span></h2><div className="member-grid">{members.map((m,i)=><article className="member" key={m.name}><div className="avatar" style={{'--accent':m.color}}><span>{m.initials}</span><div className="avatar-no">0{i+1}</div></div><h3><button className="artist-link" onClick={() => openArtist(m.name)}>{m.name}<ArrowUpRight size={15}/></button></h3><p>{m.role}</p></article>)}</div></section>
       <section className="music section" id="music"><div className="section-top"><div className="section-label">03 / THE SOUND</div><span className="live"><i/> now playing: dieout radio</span></div><div className="music-head"><h2>PRESS<br/><span>PLAY.</span></h2><p>New releases, old favorites,<br/>and everything in between.</p></div><div className="tracklist">{tracks.map((t,i)=><div className={`track ${playing===i?'active':''}`} key={t.title}><button className="play" onClick={()=>setPlaying(playing===i?null:i)}>{playing===i?'Ⅱ':<Play size={16} fill="currentColor"/>}</button><div className="track-no">0{i+1}</div><div className="track-name"><strong>{t.title}</strong><small>{t.artist}</small></div><div className="track-time">{t.time}</div><ArrowUpRight className="track-arrow"/></div>)}</div></section>
       <section className="contact section" id="contact"><div className="contact-sticker">LET’S<br/>MAKE<br/><span>NOISE</span></div><div className="section-label">04 / GET IN TOUCH</div><h2>LET’S MAKE<br/><span>SOMETHING LOUD.</span></h2><p>For bookings, collaborations, and general chaos:</p><a className="email" href="mailto:hello@dieout.world">hello@dieout.world <ArrowUpRight size={20}/></a><form onSubmit={e=>{e.preventDefault(); if(email) setSubscribed(true)}}><input value={email} onChange={e=>setEmail(e.target.value)} placeholder="your email for updates" type="email" required/><button>{subscribed ? 'you’re in ✓' : 'join the list'}</button></form></section>
-    </main>{artistPanel && <div className="artist-modal" onClick={() => setArtistPanel(null)}><div className="artist-modal-card" onClick={e => e.stopPropagation()}><button className="modal-close" onClick={() => setArtistPanel(null)}>×</button><div className="section-label">YOUTUBE MUSIC / SEARCH</div><h2>{artistPanel.name}</h2>{selectedSong && <div className="player"><iframe title={selectedSong.title} src={`https://www.youtube.com/embed/${selectedSong.videoId}?autoplay=1&rel=0`} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/><strong>▶ {selectedSong.title}</strong></div>}{selectedSong && <div className="lyrics-panel"><div className="lyrics-head"><span>LYRICS</span><small>{lyrics?.source || 'LYRICA'}</small></div>{!lyrics || lyrics.loading ? <p>Loading lyrics…</p> : lyrics.error ? <p>{lyrics.error}</p> : <pre>{lyrics.lyrics || (lyrics.timed_lyrics || []).map(line => line.text).join('\n') || 'Lyrics not found.'}</pre>}</div>}{artistLoading ? <p className="api-status">Loading tracks…</p> : artistPanel.error ? <p className="api-status">{artistPanel.error}<br/>Run: python api/server.py</p> : <div className="api-songs">{artistPanel.songs.map((s,i)=><button className="song-button" key={s.videoId || i} onClick={() => setSelectedSong(s)}><span>0{i+1}</span><strong>{s.title}</strong><small>{s.artist}</small><Play size={16}/></button>)}</div>}</div></div>}<footer><div className="logo">DIE<span>OUT</span><b>≠</b></div><p>© 2024 DIEOUT. Made in Bangkok.</p><div className="socials"><a href="#top">IG</a><a href="#top">YT</a></div></footer>
+    </main>{artistPanel && <div className="artist-modal" onClick={() => setArtistPanel(null)}><div className="artist-modal-card" onClick={e => e.stopPropagation()}><button className="modal-close" onClick={() => setArtistPanel(null)}>×</button><div className="section-label">DIEOUT MUSIC / PLAYER</div><h2>{artistPanel.name}</h2>{selectedSong && <QueuePlayer song={selectedSong} queue={queue.length ? queue : artistPanel.songs} onSelect={setSelectedSong}/>} {selectedSong && <div className="lyrics-panel"><div className="lyrics-head"><span>LYRICS</span><small>{lyrics?.source || 'LYRICA'}</small></div>{!lyrics || lyrics.loading ? <p>Loading lyrics…</p> : lyrics.error ? <p>{lyrics.error}</p> : <pre>{lyrics.lyrics || (lyrics.timed_lyrics || []).map(line => line.text).join('\n') || 'Lyrics not found.'}</pre>}</div>}{artistLoading ? <p className="api-status">Loading tracks…</p> : artistPanel.error ? <p className="api-status">{artistPanel.error}<br/>Run: python api/server.py</p> : <div className="api-songs">{artistPanel.songs.map((s,i)=><button className="song-button" key={s.videoId || i} onClick={() => { setQueue(artistPanel.songs); setSelectedSong(s); }}><span>0{i+1}</span><strong>{s.title}</strong><small>{s.artist}</small><Play size={16}/></button>)}</div>}</div></div>}<footer><div className="logo">DIE<span>OUT</span><b>≠</b></div><p>© 2024 DIEOUT. Made in Bangkok.</p><div className="socials"><a href="#top">IG</a><a href="#top">YT</a></div></footer>
   </div>
 }
 createRoot(document.getElementById('root')).render(<App/>);
