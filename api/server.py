@@ -28,6 +28,11 @@ def start_lyrica():
     return subprocess.Popen([python, run_file], cwd=root)
 
 class Handler(BaseHTTPRequestHandler):
+    def do_HEAD(self):
+        self.send_response(200)
+        self.send_header('Content-Type', 'text/plain; charset=utf-8')
+        self.end_headers()
+
     def _send(self, data, status=200):
         body = json.dumps(data, ensure_ascii=False).encode()
         self.send_response(status)
@@ -39,6 +44,12 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urlparse(self.path)
+        if parsed.path == '/':
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/plain; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(b'DIEOUT music API is live')
+            return
         if parsed.path != '/api/artist':
             if parsed.path == '/api/lyrics':
                 q = parse_qs(parsed.query); artist = q.get('artist',[''])[0]; song = q.get('song',[''])[0]

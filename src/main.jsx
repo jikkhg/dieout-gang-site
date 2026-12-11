@@ -33,7 +33,7 @@ const tracks = [
   { title: 'FROM THE BLOCK', artist: 'DIEOUT', time: '03:41' },
 ];
 const artistSearchUrl = name => `https://music.youtube.com/search?q=${encodeURIComponent(name)}`;
-const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+const API_BASE = (import.meta.env.VITE_API_URL || 'https://dieout-music-api.onrender.com').replace(/\/$/, '');
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
