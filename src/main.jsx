@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowUpRight, Play, Menu, X, Star } from 'lucide-react';
+import AdminApp from './admin.jsx';
 import './styles.css';
 import './animations.css';
 import './blur-effects.css';
@@ -40,6 +41,7 @@ const API_BASE = (import.meta.env.VITE_API_URL || 'https://dieout-music-api.onre
 const soundcloudPlaylists = { SARAN: 'https://soundcloud.com/kaito-321155477/sets/saran' };
 
 function App() {
+  if (window.location.hash === '#admin') return <AdminApp />;
   const [menuOpen, setMenuOpen] = useState(false);
   const [playing, setPlaying] = useState(null);
   const [email, setEmail] = useState('');
