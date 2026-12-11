@@ -2,12 +2,43 @@ import json
 import os
 import socket
 import subprocess
+import base64
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlparse, quote
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 from ytmusicapi import YTMusic
 
 yt = YTMusic()
+spotify_token = {'value': None, 'expires_at': 0}
+
+def spotify_access_token():
+    client_id = os.getenv('SPOTIFY_CLIENT_ID')
+    client_secret = os.getenv('SPOTIFY_CLIENT_SECRET')
+    if not client_id or not client_secret:
+        raise RuntimeError('Spotify API is not configured on the server')
+    import time
+    if spotify_token['value'] and spotify_token['expires_at'] > time.time() + 30:
+        return spotify_token['value']
+    credentials = base64.b64encode(f'{client_id}:{client_secret}'.encode()).decode()
+    request = Request('https://accounts.spotify.com/api/token', data=b'grant_type=client_credentials', method='POST')
+    request.add_header('Authorization', 'Basic ' + credentials)
+    request.add_header('Content-Type', 'application/x-www-form-urlencoded')
+    with urlopen(request, timeout=12) as response:
+        token = json.loads(response.read().decode())
+    spotify_token['value'] = token['access_token']
+    spotify_token['expires_at'] = time.time() + token.get('expires_in', 3600)
+    return spotify_token['value']
+
+def spotify_artist(name):
+    token = spotify_access_token()
+    url = 'https://api.spotify.com/v1/search?q=' + quote(name) + '&type=artist&limit=1'
+    request = Request(url, headers={'Authorization': 'Bearer ' + token})
+    with urlopen(request, timeout=12) as response:
+        data = json.loads(response.read().decode())
+    item = (data.get('artists', {}).get('items') or [None])[0]
+    if not item:
+        return {'found': False}
+    return {'found': True, 'id': item.get('id'), 'name': item.get('name'), 'image': (item.get('images') or [{}])[0].get('url'), 'followers': item.get('followers', {}).get('total'), 'genres': item.get('genres', []), 'popularity': item.get('popularity')}
 
 def start_lyrica():
     if os.getenv('LYRICA_URL'):
@@ -49,6 +80,16 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header('Content-Type', 'text/plain; charset=utf-8')
             self.end_headers()
             self.wfile.write(b'DIEOUT music API is live')
+            return
+        if parsed.path == '/api/spotify':
+            name = parse_qs(parsed.query).get('name', [''])[0].strip()
+            if not name:
+                self._send({'error': 'Missing artist name'}, 400)
+                return
+            try:
+                self._send(spotify_artist(name))
+            except Exception as exc:
+                self._send({'error': str(exc)}, 503)
             return
         if parsed.path != '/api/artist':
             if parsed.path == '/api/lyrics':

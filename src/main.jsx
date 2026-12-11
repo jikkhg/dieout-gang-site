@@ -42,6 +42,7 @@ function App() {
   const [subscribed, setSubscribed] = useState(false);
   const [artistPanel, setArtistPanel] = useState(null);
   const [artistLoading, setArtistLoading] = useState(false);
+  const [spotifyArtist, setSpotifyArtist] = useState(null);
   const [selectedSong, setSelectedSong] = useState(null);
   const [lyrics, setLyrics] = useState(null);
   const openArtist = async name => { setSelectedSong(null); setArtistPanel({ name, songs: [] }); setArtistLoading(true); try { const res = await fetch(`${API_BASE}/api/artist?name=${encodeURIComponent(name)}`); const data = await res.json(); setArtistPanel({ name, songs: data.songs || [], error: data.error }); } catch { setArtistPanel({ name, songs: [], error: 'Start the music API first.' }); } finally { setArtistLoading(false); } };
@@ -57,6 +58,15 @@ function App() {
     const cover = artistPanel?.songs?.[0]?.thumbnail;
     if (cover) document.documentElement.style.setProperty('--artist-cover', `url("${cover}")`);
   }, [artistPanel]);
+  useEffect(() => {
+    if (!artistPanel?.name) { setSpotifyArtist(null); return; }
+    fetch(`${API_BASE}/api/spotify?name=${encodeURIComponent(artistPanel.name)}`)
+      .then(r => r.json()).then(data => {
+        setSpotifyArtist(data.found ? data : null);
+        if (data.image) document.documentElement.style.setProperty('--artist-cover', `url("${data.image}")`);
+        document.documentElement.style.setProperty('--artist-meta', data.followers ? `Spotify · ${data.followers.toLocaleString()} followers` : 'Spotify profile');
+      }).catch(() => setSpotifyArtist(null));
+  }, [artistPanel?.name]);
   useEffect(() => {
     document.querySelectorAll('.api-songs .song-button').forEach((button, index) => {
       const thumbnail = artistPanel?.songs?.[index]?.thumbnail;
