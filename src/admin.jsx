@@ -16,7 +16,27 @@ export default function AdminApp() {
   useEffect(() => { const hash = new URLSearchParams(location.hash.slice(1)); const access = hash.get('access_token'); if (access) { localStorage.setItem('dieout_admin_token', access); setToken(access); history.replaceState(null, '', '#admin'); } }, []);
   const load = async () => { const [m, t] = await Promise.all([fetch(`${URL}/rest/v1/members?select=*&order=sort_order`, { headers: headers(token) }), fetch(`${URL}/rest/v1/tracks?select=*&order=sort_order`, { headers: headers(token) })]); setMembers(await m.json()); setTracks(await t.json()); };
   useEffect(() => { if (token) load(); }, [token]);
-  const login = async e => { e.preventDefault(); if (!ADMINS.includes(email.toLowerCase())) return setMessage('อีเมลนี้ไม่ได้รับสิทธิ์แอดมิน'); await fetch(`${URL}/auth/v1/otp`, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email, create_user: true }) }); setMessage('ส่ง Magic Link ไปที่อีเมลแล้ว กรุณาเปิดลิงก์เพื่อเข้า Admin'); };
+  const login = async e => {
+    e.preventDefault();
+    const normalizedEmail = email.trim().toLowerCase();
+    if (!ADMINS.includes(normalizedEmail)) return setMessage('อีเมลนี้ไม่ได้รับสิทธิ์แอดมิน');
+    try {
+      const response = await fetch(`${URL}/auth/v1/otp`, {
+        method: 'POST',
+        headers: { apikey: KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: normalizedEmail,
+          create_user: true,
+          email_redirect_to: `${window.location.origin}/#admin`
+        })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.msg || result.message || result.error_description || `HTTP ${response.status}`);
+      setMessage('ส่ง Magic Link แล้ว กรุณาเช็ก Inbox และ Spam/Junk');
+    } catch (error) {
+      setMessage(`ส่งอีเมลไม่สำเร็จ: ${error.message}`);
+    }
+  };
   const add = async (table, data, reset) => { const r = await fetch(`${URL}/rest/v1/${table}`, { method: 'POST', headers: { ...headers(token), Prefer: 'return=representation' }, body: JSON.stringify(data) }); if (!r.ok) return setMessage(await r.text()); reset(); load(); };
   const remove = async (table, id) => { await fetch(`${URL}/rest/v1/${table}?id=eq.${id}`, { method: 'DELETE', headers: headers(token) }); load(); };
   if (!token) return <main className="admin-page"><div className="admin-card"><div className="section-label">D!EOUT / ADMIN</div><h1>BACKSTAGE</h1><p>ส่งลิงก์เข้า Admin ไปทางอีเมล</p><form onSubmit={login}><input type="email" placeholder="admin email" value={email} onChange={e => setEmail(e.target.value)} required/><button>ส่ง Magic Link</button></form><small>{message}</small></div></main>;
