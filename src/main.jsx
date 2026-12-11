@@ -34,6 +34,7 @@ const tracks = [
 ];
 const artistSearchUrl = name => `https://music.youtube.com/search?q=${encodeURIComponent(name)}`;
 const API_BASE = (import.meta.env.VITE_API_URL || 'https://dieout-music-api.onrender.com').replace(/\/$/, '');
+const soundcloudPlaylists = { SARAN: 'https://soundcloud.com/kaito-321155477/sets/saran' };
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -76,6 +77,20 @@ function App() {
       button.style.setProperty('--song-cover', `url("${thumbnail || '/references/dieout-poster.jpg'}")`);
     });
   }, [artistPanel]);
+  useEffect(() => {
+    const card = document.querySelector('.artist-modal-card');
+    document.querySelector('.soundcloud-player')?.remove();
+    const source = soundcloudPlaylists[artistPanel?.name];
+    if (!card || !source) return;
+    const player = document.createElement('div');
+    player.className = 'soundcloud-player';
+    const frame = document.createElement('iframe');
+    frame.title = `${artistPanel.name} SoundCloud playlist`;
+    frame.allow = 'autoplay';
+    frame.src = `https://w.soundcloud.com/player/?url=${encodeURIComponent(source)}&color=%2316d760&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false`;
+    player.appendChild(frame);
+    card.insertBefore(player, card.querySelector('.api-songs'));
+  }, [artistPanel?.name]);
   const nav = ['about', 'members', 'music', 'contact'];
   return <div className="app"><div className="cursor-glow" aria-hidden="true" />
     <nav className="nav"><a className="logo" href="#top">DIE<span>OUT</span><b>≠</b></a><div className={`navlinks ${menuOpen ? 'open' : ''}`}><div className="menu-meta">DIEOUT ≠ <span>MENU / 2026</span></div>{nav.map((x,i) => <a key={x} href={'#'+x} onClick={() => setMenuOpen(false)}><small>0{i+1}</small>{x}<ArrowUpRight size={24}/></a>)}<a className="nav-cta" href="#contact" onClick={() => setMenuOpen(false)}>book us <ArrowUpRight size={15}/></a><div className="menu-footer">BANGKOK, THAILAND <span>NO SLEEP / NO LIMITS</span></div></div><button className="menubtn" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button></nav>
