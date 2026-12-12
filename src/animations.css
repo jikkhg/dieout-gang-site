@@ -15,3 +15,10 @@ h1 em,h2 span{display:inline-block;animation:accentPulse 4s 1.2s ease-in-out inf
 .catalog-intro p,.hero-text{animation:textReveal .8s .35s both}
 .album-card h3,.member h3,.track-name strong{animation:textReveal .65s .2s both}
 @media(prefers-reduced-motion:reduce){h2,h1 em,h2 span,.section-label,.catalog-intro p,.hero-text,.album-card h3,.member h3,.track-name strong{animation:none!important}}
+@keyframes focusSequence{0%,13%{color:var(--paper);border-color:#b45cff;box-shadow:0 0 0 1px rgba(180,92,255,.3),0 0 18px rgba(180,92,255,.2);text-shadow:0 0 10px rgba(255,255,255,.16)}18%,100%{color:#62625b;border-color:transparent;box-shadow:none;text-shadow:none}}
+@keyframes sequenceCaret{0%,13%{opacity:1}18%,100%{opacity:0}}
+.focus-sequence{display:grid;gap:4px;width:max-content;max-width:100%;margin:18px 0 6px;font:500 clamp(16px,2.1vw,24px)/1.25 'DM Mono',monospace;letter-spacing:-.04em}
+.focus-sequence span{position:relative;display:block;width:max-content;max-width:100%;padding:3px 8px;color:#62625b;border:1px solid transparent;animation:focusSequence 8s ease-in-out infinite;animation-delay:calc(var(--sequence-index) * -2s)}
+.focus-sequence span:after{content:"";display:inline-block;width:2px;height:1em;margin-left:7px;vertical-align:-.12em;background:#b45cff;opacity:0;animation:sequenceCaret 8s steps(1,end) infinite;animation-delay:calc(var(--sequence-index) * -2s)}
+@media(max-width:800px){.focus-sequence{font-size:14px;margin-top:16px}.focus-sequence span{padding:3px 6px}.focus-sequence span:after{margin-left:5px}}
+@media(prefers-reduced-motion:reduce){.focus-sequence span,.focus-sequence span:after{animation:none!important}.focus-sequence span:first-child{color:var(--paper);border-color:#b45cff;box-shadow:0 0 0 1px rgba(180,92,255,.3),0 0 18px rgba(180,92,255,.2)}.focus-sequence span:first-child:after{opacity:1}}
