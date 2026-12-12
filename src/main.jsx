@@ -20,9 +20,9 @@ const members = [
   { name: 'SARAN', role: 'Lead Artist', color: '#c7ff3d', initials: 'SA' },
   { name: '1ST', role: 'Artist', color: '#8375ff', initials: '1S' },
   { name: 'THEBESTS', role: 'Artist', color: '#8ee8db', initials: 'TB' },
-  { name: 'BLACKHEART', role: 'Artist', color: '#d18cff', initials: 'BH' },
+  { name: 'BLVCKHEART', role: 'Artist', color: '#d18cff', initials: 'BH' },
   { name: 'P6ICK', role: 'Artist', color: '#f8c657', initials: 'P6' },
-  { name: '2TFLOW', role: 'Artist', color: '#ff9a5c', initials: '2T' },
+  { name: '2T FLOW', role: 'Artist', color: '#ff9a5c', initials: '2T' },
   { name: '2K', role: 'Artist', color: '#a7b8ff', initials: '2K' },
   { name: 'SLOWVXNZ', role: 'Producer', color: '#ff718d', initials: 'SV' },
   { name: 'DXRIW', role: 'Artist', color: '#e7e06c', initials: 'DX' },
@@ -30,12 +30,57 @@ const members = [
   { name: 'BABYBIGBENG', role: 'Artist', color: '#65d6ff', initials: 'BB' },
   { name: 'THAOWANZ', role: 'Artist', color: '#ff91c8', initials: 'TW' },
   { name: 'JEANS', role: 'Artist', color: '#b8c4ff', initials: 'JE' },
+  { name: 'SEXSKI', role: 'Collaborating Artist', color: '#f0a6ff', initials: 'SX' },
+  { name: 'SURE', role: 'Producer', color: '#b9e66b', initials: 'SU' },
+  { name: 'BAX!', role: 'Producer', color: '#ffb36b', initials: 'BX' },
+  { name: 'SIMON', role: 'Producer', color: '#78d6d0', initials: 'SI' },
+  { name: 'ZOL', role: 'Producer', color: '#ff7e9d', initials: 'ZO' },
 ];
+const memberGroups = [
+  {
+    title: 'FOUNDING / CORE MEMBERS',
+    members: ['SARAN', '1ST', 'Z9', 'BLVCKHEART', '2K', '2T FLOW', 'P6ICK', 'THEBESTS', 'DXRIW'],
+  },
+  {
+    title: 'COLLABORATING ARTISTS',
+    members: ['SEXSKI', 'THAOWANZ', 'BABYBIGBENG', 'JEANS'],
+  },
+  {
+    title: 'PRODUCER TEAM',
+    members: ['SLOWVXNZ', 'SURE', 'BAX!', 'SIMON', 'ZOL'],
+  },
+];
+const memberNotes = {
+  SARAN: 'หัวเรือใหญ่และผู้ก่อตั้งกลุ่ม',
+  '1ST': 'แร็ปเปอร์รุ่นบุกเบิกที่ร่วมสร้างกลุ่มมาพร้อมกับ SARAN',
+  Z9: 'สมาชิกหลักเจ้าของเพลงฮิตติดหูหลายเพลง',
+  BLVCKHEART: 'ศิลปินสายเมโลดี้และแร็ปเปอร์ประจำกลุ่ม',
+  '2K': 'สมาชิกหลักที่มีผลงานร่วมกับแก๊งอย่างต่อเนื่อง',
+  '2T FLOW': 'แร็ปเปอร์สมาชิกยุคแรกของกลุ่ม',
+  P6ICK: 'สมาชิกยุคก่อตั้งที่ร่วมทำอัลบั้มรวมแก๊งมาตั้งแต่ต้น',
+  THEBESTS: 'สมาชิกยุคแรกของ DIEOUT',
+  DXRIW: 'สมาชิกรุ่นบุกเบิกของกลุ่ม',
+  SEXSKI: 'ศิลปินที่เข้าร่วมโปรเจกต์และขึ้นโชว์กับแก๊งอย่างสม่ำเสมอ',
+  THAOWANZ: 'ศิลปินที่มีผลงานและออกทัวร์ร่วมกับ DIEOUT',
+  BABYBIGBENG: 'แร็ปเปอร์จากภูเก็ตที่อยู่ในไลน์อัปของกลุ่ม',
+  JEANS: 'สมาชิกในไลน์อัปยุคขยายตัวของกลุ่ม',
+  SLOWVXNZ: 'โปรดิวเซอร์หลักประจำแก๊งที่ทำบีตและดูแลซาวด์ให้กลุ่มมาตั้งแต่ยุคแรก',
+  SURE: 'โปรดิวเซอร์ที่ดูแลงานเบื้องหลังให้กับ DIEOUT และ SARAN',
+  'BAX!': 'โปรดิวเซอร์ที่ดูแลงานเบื้องหลังให้กับ DIEOUT และ SARAN',
+  SIMON: 'โปรดิวเซอร์ที่ดูแลงานเบื้องหลังให้กับ DIEOUT และ SARAN',
+  ZOL: 'โปรดิวเซอร์ที่ดูแลงานเบื้องหลังให้กับ DIEOUT และ SARAN',
+};
 const tracks = [
   { title: 'DIEOUT RADIO', artist: 'DIEOUT', time: '03:27' },
   { title: 'NO SLEEP', artist: 'DIEOUT / friends', time: '02:58' },
   { title: 'FROM THE BLOCK', artist: 'DIEOUT', time: '03:41' },
 ];
+const discography = [
+  { title: 'THE SUN ALBUM', type: 'ALBUM', note: 'แสงแรกของเสียงจาก DIEOUT' },
+  { title: 'D.O ALBUM', type: 'LONGPLAY', note: 'รวมเพลงเด่นอย่าง BENZ, Feel to Free และ เรื่องฝนฝน' },
+  { title: 'THE WORLD ALBUM', type: 'ALBUM', note: 'อีกบทของโลกที่ DIEOUT สร้างขึ้นด้วยตัวเอง' },
+];
+const highlightTracks = ['REMEMBER MY NAME', 'ราชสีห์', '191', 'D.O FOREVER'];
 const artistSearchUrl = name => `https://music.youtube.com/search?q=${encodeURIComponent(name)}`;
 const API_BASE = (import.meta.env.VITE_API_URL || 'https://dieout-music-api.onrender.com').replace(/\/$/, '');
 const soundcloudPlaylists = { SARAN: 'https://soundcloud.com/kaito-321155477/sets/saran' };
@@ -116,16 +161,17 @@ function App() {
     player.appendChild(frame);
     card.insertBefore(player, card.querySelector('.api-songs'));
   }, [artistPanel?.name]);
-  const nav = ['about', 'members', 'music', 'contact'];
+  const nav = ['about', 'catalog', 'members', 'music', 'contact'];
   return <div className="app"><div className="cursor-glow" aria-hidden="true" />
     <nav className="nav"><a className="logo" href="#top">DIE<span>OUT</span><b>≠</b></a><div className={`navlinks ${menuOpen ? 'open' : ''}`}><div className="menu-meta">DIEOUT ≠ <span>MENU / 2026</span></div>{nav.map((x,i) => <a key={x} href={'#'+x} onClick={() => setMenuOpen(false)}><small>0{i+1}</small>{x}<ArrowUpRight size={24}/></a>)}<a className="nav-cta" href="#contact" onClick={() => setMenuOpen(false)}>book us <ArrowUpRight size={15}/></a><div className="menu-footer">BANGKOK, THAILAND <span>NO SLEEP / NO LIMITS</span></div></div><button className="menubtn" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button></nav>
     <main id="top">
       <section className="hero"><div className="hero-copy"><div className="eyebrow"><span className="dot"/> BANGKOK, THAILAND / EST. 2020</div><h1>WE ARE<br/><em>DIEOUT</em></h1><p className="hero-text">A collective of artists, producers, and friends moving the culture forward. No rules. Just sound.</p><div className="hero-actions"><a className="button lime" href="#music">listen now <Play size={16} fill="currentColor"/></a><a className="text-link" href="#about">discover the crew <ArrowUpRight size={16}/></a></div></div><div className="hero-art"><div className="stamp">≠<br/>OUT</div><div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="art-card"><img src="/references/dieout-poster.jpg" alt="DIEOUT crew poster"/><span>DO / 001</span><strong>RAW<br/>ENERGY</strong><small>THAI HIP HOP COLLECTIVE</small></div><div className="scribble">เสียงจาก<br/>ข้างถนน ↗</div></div></section>
       <div className="ticker"><div>NO SLEEP <span>✳</span> NO LIMITS <span>✳</span> ALL GAS <span>✳</span> DIEOUT FOREVER <span>✳</span> NO SLEEP <span>✳</span> NO LIMITS <span>✳</span></div></div>
-      <section className="about section" id="about"><div className="section-label">01 / THE MOVEMENT</div><div><h2>More than a crew.<br/><span>It’s a frequency.</span></h2><p className="lead">DIEOUT is a Bangkok-based hip hop collective bringing together a new wave of Thai artists. We make music that feels like late nights, empty streets, and the city before it wakes up.</p><a className="text-link" href="#members">meet the members <ArrowUpRight size={16}/></a></div><div className="fact"><div className="big-number">10<span>+</span></div><p>core members<br/>and growing</p><Star className="star" fill="currentColor"/></div></section>
-      <section className="members section" id="members"><div className="section-top"><div className="section-label">02 / THE PEOPLE</div><a className="text-link" href="#contact">all members <ArrowUpRight size={16}/></a></div><h2>THE<br/><span>FAMILY</span></h2><div className="member-grid">{members.map((m,i)=><article className="member" key={m.name}><div className="avatar" style={{'--accent':m.color}}><span>{m.initials}</span><div className="avatar-no">0{i+1}</div></div><h3><button className="artist-link" onClick={() => openArtist(m.name)}>{m.name}<ArrowUpRight size={15}/></button></h3><p>{m.role}</p></article>)}</div></section>
-      <section className="music section" id="music"><div className="section-top"><div className="section-label">03 / THE SOUND</div><span className="live"><i/> now playing: dieout radio</span></div><div className="music-head"><h2>PRESS<br/><span>PLAY.</span></h2><p>New releases, old favorites,<br/>and everything in between.</p></div><div className="tracklist">{tracks.map((t,i)=><div className={`track ${playing===i?'active':''}`} key={t.title}><button className="play" onClick={()=>setPlaying(playing===i?null:i)}>{playing===i?'Ⅱ':<Play size={16} fill="currentColor"/>}</button><div className="track-no">0{i+1}</div><div className="track-name"><strong>{t.title}</strong><small>{t.artist}</small></div><div className="track-time">{t.time}</div><ArrowUpRight className="track-arrow"/></div>)}</div></section>
-      <section className="contact section" id="contact"><div className="contact-sticker">LET’S<br/>MAKE<br/><span>NOISE</span></div><div className="section-label">04 / GET IN TOUCH</div><h2>LET’S MAKE<br/><span>SOMETHING LOUD.</span></h2><p>For bookings, collaborations, and general chaos:</p><a className="email" href="mailto:hello@dieout.world">hello@dieout.world <ArrowUpRight size={20}/></a><form onSubmit={e=>{e.preventDefault(); if(email) setSubscribed(true)}}><input value={email} onChange={e=>setEmail(e.target.value)} placeholder="your email for updates" type="email" required/><button>{subscribed ? 'you’re in ✓' : 'join the list'}</button></form></section>
+      <section className="about section" id="about"><div className="section-label">01 / THE MOVEMENT</div><div><h2>More than a crew.<br/><span>It’s a frequency.</span></h2><p className="lead">DIEOUT (D!E OUT) คือค่ายเพลงและกลุ่มศิลปินฮิปฮอปไทยที่รวมตัวกันภายใต้แนวคิด “WE RUNNING” รวมศิลปิน คนทำเพลง และเพื่อนร่วมทางที่กำลังขับเคลื่อนวัฒนธรรมไปข้างหน้า</p><a className="text-link" href="#members">meet the members <ArrowUpRight size={16}/></a></div><div className="fact"><div className="big-number">10<span>+</span></div><p>core members<br/>and growing</p><Star className="star" fill="currentColor"/></div></section>
+      <section className="catalog section" id="catalog"><div className="section-top"><div className="section-label">02 / THE CATALOG</div><a className="text-link" href="https://www.youtube.com/results?search_query=DIEOUT+official" target="_blank" rel="noreferrer">watch on youtube <ArrowUpRight size={16}/></a></div><div className="catalog-intro"><div><h2>THE<br/><span>RECORDS</span></h2></div><p>ผลงานที่บันทึกเสียงของ DIEOUT ตั้งแต่พลังของ <strong>THE SUN ALBUM</strong> ไปจนถึงจักรวาลของ <strong>THE WORLD ALBUM</strong></p></div><div className="album-grid">{discography.map((album, i) => <article className="album-card" key={album.title}><div className="album-index">0{i + 1}</div><div><small>{album.type}</small><h3>{album.title}</h3><p>{album.note}</p></div><ArrowUpRight size={20}/></article>)}</div><div className="highlight-row"><div className="section-label">ESSENTIAL TRACKS</div><div className="highlight-list">{highlightTracks.map(track => <a key={track} href={artistSearchUrl(`DIEOUT ${track}`)} target="_blank" rel="noreferrer">{track}<ArrowUpRight size={14}/></a>)}</div></div></section>
+      <section className="members section" id="members"><div className="section-top"><div className="section-label">03 / THE PEOPLE</div><a className="text-link" href="#contact">all members <ArrowUpRight size={16}/></a></div><h2>THE<br/><span>FAMILY</span></h2><div className="member-groups">{memberGroups.map(group => <div className="member-group" key={group.title}><div className="member-group-title">{group.title}</div><div className="member-grid">{group.members.map((name, i) => { const m = members.find(member => member.name === name); return <article className="member" key={m.name}><div className="avatar" style={{'--accent':m.color}}><span>{m.initials}</span><div className="avatar-no">{String(i + 1).padStart(2, '0')}</div></div><h3><button className="artist-link" onClick={() => openArtist(m.name)}>{m.name}<ArrowUpRight size={15}/></button></h3><p>{memberNotes[m.name] || m.role}</p></article>; })}</div></div>)}</div></section>
+      <section className="music section" id="music"><div className="section-top"><div className="section-label">04 / THE SOUND</div><span className="live"><i/> now playing: dieout radio</span></div><div className="music-head"><h2>PRESS<br/><span>PLAY.</span></h2><p>New releases, old favorites,<br/>and everything in between.</p></div><div className="tracklist">{tracks.map((t,i)=><div className={`track ${playing===i?'active':''}`} key={t.title}><button className="play" onClick={()=>setPlaying(playing===i?null:i)}>{playing===i?'Ⅱ':<Play size={16} fill="currentColor"/>}</button><div className="track-no">0{i+1}</div><div className="track-name"><strong>{t.title}</strong><small>{t.artist}</small></div><div className="track-time">{t.time}</div><ArrowUpRight className="track-arrow"/></div>)}</div></section>
+      <section className="contact section" id="contact"><div className="contact-sticker">LET’S<br/>MAKE<br/><span>NOISE</span></div><div className="section-label">05 / GET IN TOUCH</div><h2>LET’S MAKE<br/><span>SOMETHING LOUD.</span></h2><p>For bookings, collaborations, and general chaos:</p><a className="email" href="mailto:hello@dieout.world">hello@dieout.world <ArrowUpRight size={20}/></a><form onSubmit={e=>{e.preventDefault(); if(email) setSubscribed(true)}}><input value={email} onChange={e=>setEmail(e.target.value)} placeholder="your email for updates" type="email" required/><button>{subscribed ? 'you’re in ✓' : 'join the list'}</button></form></section>
     </main>{artistPanel && <div className="artist-modal" onClick={() => setArtistPanel(null)}><div className="artist-modal-card" onClick={e => e.stopPropagation()}><button className="modal-close" onClick={() => setArtistPanel(null)}>×</button><div className="section-label">DIEOUT MUSIC / PLAYER</div><h2>{artistPanel.name}</h2>{selectedSong && <QueuePlayer song={selectedSong} queue={queue.length ? queue : artistPanel.songs} onSelect={setSelectedSong}/>} {selectedSong && <div className="lyrics-panel"><div className="lyrics-head"><span>LYRICS</span><small>{lyrics?.source || 'LYRICA'}</small></div>{!lyrics || lyrics.loading ? <p>Loading lyrics…</p> : lyrics.error ? <p>{lyrics.error}</p> : <pre>{lyrics.lyrics || (lyrics.timed_lyrics || []).map(line => line.text).join('\n') || 'Lyrics not found.'}</pre>}</div>}{artistLoading ? <p className="api-status">Loading tracks…</p> : artistPanel.error ? <p className="api-status">{artistPanel.error}<br/>Run: python api/server.py</p> : <div className="api-songs">{artistPanel.songs.map((s,i)=><button className="song-button" key={s.videoId || i} onClick={() => { setQueue(artistPanel.songs); setSelectedSong(s); }}><span>0{i+1}</span><strong>{s.title}</strong><small>{s.artist}</small><Play size={16}/></button>)}</div>}</div></div>}<footer><div className="logo">DIE<span>OUT</span><b>≠</b></div><p>© 2024 DIEOUT. Made in Bangkok.</p><div className="socials"><a href="#top">IG</a><a href="#top">YT</a></div></footer>
   </div>
 }
